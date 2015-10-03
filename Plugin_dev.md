@@ -15,7 +15,7 @@ Start() Stop() Admin() 三个方法均是在UI主线程呼叫, 请勿阻塞该�
 
 不论插件是否被启用, 事件Connected()和Disconnected()均会发生, 请正确处理.
 
-事件Connected(),Disconnected(),ReceivedDanmaku(),ReceivedRoomCount(), 均在子线程中呼叫, 请注意WPF的线程特性避免在事件回调中直接调用UI元素.
+事件Connected(),Disconnected(),ReceivedDanmaku(),ReceivedRoomCount(), 均认为会在新线程中呼叫, 请注意WPF的线程特性避免在事件回调中直接调用UI元素.
 
 为保证以后扩展性事件的第一个参数 sender 暂时均传入null, Disconnected()事件两个参数均会传入null, 但是只要发生该事件就必然是断开连接.
 
